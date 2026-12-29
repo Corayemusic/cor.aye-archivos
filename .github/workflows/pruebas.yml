@@ -13,8 +13,6 @@ jobs:
       fail-fast: false
       matrix:
         formato: [fat32, exfat]
-        trim: ["si", "no"]
-        intento: [1, 2, 3]
     defaults:
       run:
         shell: pwsh
@@ -22,7 +20,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Crear un disco virtual con archivos
         run: |
-          if ("${{ matrix.trim }}" -eq "no") { fsutil behavior set DisableDeleteNotify 1 }
+          # Sin esto Windows a veces vacia el disco virtual al formatear (TRIM) y no
+          # queda nada que recuperar. La mayoria de los pendrives no usa TRIM.
+          fsutil behavior set DisableDeleteNotify 1
           @"
           create vdisk file="$env:RUNNER_TEMP\p.vhd" maximum=300 type=fixed
           select vdisk file="$env:RUNNER_TEMP\p.vhd"
