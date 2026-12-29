@@ -13,6 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         formato: [fat32, exfat]
+        trim: ["si", "no"]
     defaults:
       run:
         shell: pwsh
@@ -58,8 +59,14 @@ jobs:
         run: |
           Copy-Item "$env:RUNNER_TEMP\orig\muestras" T:\ -Recurse
           Write-VolumeCache T
+          # Con TRIM, Windows puede vaciar el disco virtual al formatear. Los pendrives
+          # comunes no lo admiten, asi que se desactiva para imitarlos.
+          fsutil behavior query DisableDeleteNotify
+          python pruebas/muestras.py firmas T:
+          if ("${{ matrix.trim }}" -eq "no") { fsutil behavior set DisableDeleteNotify 1 }
           "select volume T`nformat fs=${{ matrix.formato }} quick" | Set-Content "$env:RUNNER_TEMP\f.txt"
           diskpart /s "$env:RUNNER_TEMP\f.txt"
+          python pruebas/muestras.py firmas T:
           python recuperador/recuperar.py T: "$env:RUNNER_TEMP\r3" --todo
           if ($LASTEXITCODE) { exit 1 }
           python pruebas/muestras.py comparar "$env:RUNNER_TEMP\orig" "$env:RUNNER_TEMP\r3" --sin-txt
@@ -76,6 +83,8 @@ jobs:
         run: |
           set -ex
           python3 pruebas/muestras.py crear "$RUNNER_TEMP/orig"
+          # rm de macOS no encuentra nombres con acentos en exFAT; no es del programa
+          if [ "${{ matrix.formato }}" = ExFAT ]; then mv "$RUNNER_TEMP"/orig/muestras/Se*.png "$RUNNER_TEMP/orig/muestras/sin acentos.png"; fi
           hdiutil create -size 300m -fs "${{ matrix.formato }}" -volname PRUEBA -layout MBRSPUD "$RUNNER_TEMP/p.dmg"
           hdiutil attach "$RUNNER_TEMP/p.dmg"
           DEV=$(df /Volumes/PRUEBA | awk 'NR==2{print $1}')

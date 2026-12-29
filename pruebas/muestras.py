@@ -71,8 +71,23 @@ def comparar(original, recuperados, sin_txt):
     sys.exit(1 if faltan or not a else 0)
 
 
+def firmas(origen):
+    """Cuantos PNG hay en el disco crudo y cuantos MB no estan en cero."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "recuperador"))
+    import recuperar as r
+    d = r.Disco(r.normalizar(origen))
+    n = llenos = 0
+    for p in range(0, d.tam, r.MB):
+        b = d.leer_directo(p, r.MB)
+        n += b.count(b"\x89PNG\r\n\x1a\n")
+        llenos += any(b)
+    print(f"En el disco crudo: {n} PNG, {llenos} MB con datos")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "crear":
         crear(sys.argv[2])
+    elif sys.argv[1] == "firmas":
+        firmas(sys.argv[2])
     else:
         comparar(sys.argv[2], sys.argv[3], "--sin-txt" in sys.argv)
