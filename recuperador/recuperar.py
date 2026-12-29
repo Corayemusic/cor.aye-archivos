@@ -497,9 +497,7 @@ def tam_pdf(d, p):
             break
         q += 5
         cola = d.leer(q, 64)
-        fin = q + len(cola) - len(cola.lstrip(b"\r\n")) if cola[:2].strip() == b"" \
-            else q
-        fin = min(fin, q + 2)
+        fin = q + min(2, len(cola) - len(cola.lstrip(b"\r\n")))
         # Un PDF puede tener varios %%EOF: sigue si continuan mas objetos
         if not re.match(rb"\s*(\d+ \d+ obj|xref|%)", cola):
             break

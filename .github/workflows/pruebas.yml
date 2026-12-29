@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         formato: [fat32, exfat]
-        trim: ["si", "no"]
+        leer_antes: ["si", "no"]
     defaults:
       run:
         shell: pwsh
@@ -59,11 +59,7 @@ jobs:
         run: |
           Copy-Item "$env:RUNNER_TEMP\orig\muestras" T:\ -Recurse
           Write-VolumeCache T
-          # Con TRIM, Windows puede vaciar el disco virtual al formatear. Los pendrives
-          # comunes no lo admiten, asi que se desactiva para imitarlos.
-          fsutil behavior query DisableDeleteNotify
-          python pruebas/muestras.py firmas T:
-          if ("${{ matrix.trim }}" -eq "no") { fsutil behavior set DisableDeleteNotify 1 }
+          if ("${{ matrix.leer_antes }}" -eq "si") { python pruebas/muestras.py firmas T: }
           "select volume T`nformat fs=${{ matrix.formato }} quick" | Set-Content "$env:RUNNER_TEMP\f.txt"
           diskpart /s "$env:RUNNER_TEMP\f.txt"
           python pruebas/muestras.py firmas T:
