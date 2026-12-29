@@ -8,7 +8,7 @@ Programa gratuito que recupera archivos borrados de pendrives y tarjetas de memo
 
 Antes que nada, no guardes nada nuevo en el pendrive. Después:
 
-- **Windows:** descargá [cor.aye.exe](https://github.com/Corayemusic/recuperador-pendrives/releases/latest/download/cor.aye.exe), abrilo y aceptá el permiso de administrador. No hay que instalar nada.
+- **Windows:** descargá [cor.aye.exe](https://github.com/Corayemusic/cor.aye-archivos/releases/latest/download/cor.aye.exe), abrilo y aceptá el permiso de administrador. No hay que instalar nada.
 - **Mac y Linux:** copiá la carpeta `recuperador` a la computadora y ejecutá `sudo python3 recuperar.py`. Necesita Python 3.8 o superior.
 - **Windows con Python instalado:** también podés abrir `INICIAR_EN_WINDOWS.bat`.
 

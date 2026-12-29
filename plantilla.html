@@ -26,7 +26,7 @@ dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px}
 pre{overflow-x:auto;margin:8px 0;padding:12px 14px;background:#1a0f2e;border-radius:8px;font-size:14px}
 </style></head><body>
 <header><h1>cor.aye</h1>
-<div class="b"><a href="https://github.com/Corayemusic/recuperador-pendrives/releases/latest/download/cor.aye.exe">Descargar para Windows</a><button id="bajar" type="button">Mac y Linux</button></div>
+<div class="b"><a id="win" href="https://github.com/Corayemusic/cor.aye-archivos/releases/latest/download/cor.aye.exe">Descargar para Windows</a><button id="bajar" type="button">Mac y Linux</button></div>
 <p id="aviso" role="status"></p></header>
 <main><section><h2>Antes de empezar</h2><ul>
 <li>No guardes nada nuevo en el pendrive.</li>
@@ -56,6 +56,9 @@ pre{overflow-x:auto;margin:8px 0;padding:12px 14px;background:#1a0f2e;border-rad
 <script type="application/json" id="archivos">__ARCHIVOS__</script>
 <script>{
 const $=i=>document.getElementById(i), A=JSON.parse($('archivos').textContent);
+// En GitHub Pages el enlace sale de la propia direccion, por si el repositorio cambia de nombre
+const g=location.hostname.match(/^(.+)\.github\.io$/), r=location.pathname.split('/')[1];
+if(g&&r)$('win').href=`https://github.com/${g[1]}/${r}/releases/latest/download/cor.aye.exe`;
 // ZIP sin compresión, armado en el navegador
 const crc=u=>{let c=-1;for(const x of u){c^=x;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return ~c>>>0};
 const zip=()=>{const e=new TextEncoder,P=[],C=[];let o=0,cn=0;const h=Object.entries(A);
