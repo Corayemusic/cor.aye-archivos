@@ -1,0 +1,62 @@
+name: Capturas de pantalla
+on:
+  push:
+    branches: [claude/capturas]
+permissions:
+  contents: read
+jobs:
+  capturas:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Disco virtual con archivos borrados
+        run: |
+          @"
+          create vdisk file="$env:RUNNER_TEMP\p.vhd" maximum=300 type=fixed
+          select vdisk file="$env:RUNNER_TEMP\p.vhd"
+          attach vdisk
+          create partition primary
+          format fs=fat32 quick label=PENDRIVE
+          assign letter=T
+          "@ | Set-Content "$env:RUNNER_TEMP\dp.txt"
+          diskpart /s "$env:RUNNER_TEMP\dp.txt"
+          python pruebas/muestras.py crear "$env:RUNNER_TEMP\orig"
+          Copy-Item "$env:RUNNER_TEMP\orig\muestras" T:\ -Recurse
+          Write-VolumeCache T
+          Remove-Item T:\muestras -Recurse -Force
+          Write-VolumeCache T
+      - name: Capturar
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Foto($n) {
+            $s = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $b = New-Object System.Drawing.Bitmap $s.Width, $s.Height
+            [System.Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size)
+            $b.Save("$env:RUNNER_TEMP\$n.png")
+          }
+          (New-Object -ComObject Shell.Application).MinimizeAll()
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/latest/download/cor.aye.exe"
+          mkdir C:\Descargas | Out-Null
+          Invoke-WebRequest $url -OutFile C:\Descargas\cor.aye.exe
+          $p = Start-Process conhost.exe -ArgumentList C:\Descargas\cor.aye.exe -PassThru
+          Start-Sleep 6
+          $w = New-Object -ComObject WScript.Shell
+          "activa: " + $w.AppActivate($p.Id)
+          Foto menu
+          $w.SendKeys("T{ENTER}"); Start-Sleep 1
+          $w.SendKeys("1{ENTER}"); Start-Sleep 1
+          $w.SendKeys("{ENTER}"); Start-Sleep 9
+          Foto resultado
+          Stop-Process -Id $p.Id -ErrorAction SilentlyContinue
+          $dir = Get-ChildItem $HOME -Directory -Filter "Recuperados_*" | Select-Object -First 1
+          "carpeta: $dir"
+          $e = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
+          Start-Process $e -Wait -ArgumentList "--headless=new --disable-gpu --hide-scrollbars --window-size=1280,900 --virtual-time-budget=6000 --user-data-dir=$env:RUNNER_TEMP\edge --screenshot=$env:RUNNER_TEMP\web.png https://corayemusic.github.io/cor.aye-archivos/"
+          foreach ($n in "menu", "resultado", "web") {
+            $t = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:RUNNER_TEMP\$n.png"))
+            for ($i = 0; $i -lt $t.Length; $i += 4000) { "IMG:${n}:" + $t.Substring($i, [Math]::Min(4000, $t.Length - $i)) }
+          }
