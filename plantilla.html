@@ -13,8 +13,8 @@ h1{font-weight:800;font-stretch:112%;font-size:clamp(52px,11vw,120px);line-heigh
 h2{font-weight:800;font-stretch:112%;font-size:26px;line-height:1.1;margin:0 0 14px}
 .b{display:flex;flex-wrap:wrap;gap:10px}
 .b a,button{display:inline-flex;align-items:center;min-height:54px;padding:12px 22px;border-radius:8px;font:600 18px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--a);background:var(--a);color:#0d0f12}
-button,.b a.s{background:none;color:var(--ink);border-color:var(--ink)}
-.b a:hover{background:#ffd9b8}button:hover,.b a.s:hover{background:#6a42b0}
+button{background:none;color:var(--ink);border-color:var(--ink)}
+.b a:hover{background:#ffd9b8}button:hover{background:#6a42b0}
 a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #aviso{margin:12px 0 0;min-height:1.55em}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:48px clamp(28px,5vw,64px);margin-top:48px}
@@ -24,9 +24,12 @@ ol li::before{content:counter(p);position:absolute;left:0;font-weight:600;font-s
 ul{margin:0;padding-left:1.2em}ul li{margin-bottom:8px}
 dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px}
 pre{overflow-x:auto;margin:8px 0;padding:12px 14px;background:#1a0f2e;border-radius:8px;font-size:14px}
+#word{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}#zona{border-radius:8px}#zona.on{outline:2px dashed var(--a);outline-offset:10px}
+#estado{margin:14px 0}#estado:empty{display:none}[hidden]{display:none!important}
+#lista{list-style:none;padding:0;overflow-wrap:anywhere}#lista li{border-top:1px solid var(--line);padding:14px 0;margin:0}#lista p{margin:0 0 4px}.n{font-weight:600}.e{color:var(--a)}.v{font-size:15px}button.c{min-height:44px;padding:8px 14px;font-size:16px}button:disabled{opacity:.5}
 </style></head><body>
 <header><h1>cor.aye</h1>
-<div class="b"><a id="win" href="https://github.com/Corayemusic/cor.aye-archivos/releases/latest/download/cor.aye.exe">Descargar para Windows</a><button id="bajar" type="button">Mac y Linux</button><a class="s" href="reparar-word.html">Reparar Word dañados</a></div>
+<div class="b"><a id="win" href="https://github.com/Corayemusic/cor.aye-archivos/releases/latest/download/cor.aye.exe">Descargar para Windows</a><button id="bajar" type="button">Mac y Linux</button></div>
 <p id="aviso" role="status"></p></header>
 <main><section><h2>Antes de empezar</h2><ul>
 <li>No guardes nada nuevo en el pendrive.</li>
@@ -47,12 +50,15 @@ pre{overflow-x:auto;margin:8px 0;padding:12px 14px;background:#1a0f2e;border-rad
 <section><h2>Dónde quedan los archivos</h2><p style="margin-top:0">En una carpeta “Recuperados”, dentro de tu carpeta de usuario.</p><dl>
 <dt>con_nombre</dt><dd>Con su nombre original.</dd>
 <dt>por_contenido</dt><dd>Recuperados sin el nombre, ordenados por tipo.</dd>
-<dt>dudosos</dt><dd>Pueden estar dañados. Si son de Word, probá con “Reparar Word dañados”.</dd></dl></section>
+<dt>dudosos</dt><dd>Pueden estar dañados.</dd></dl></section>
 <section><h2>Si no aparece lo que buscás</h2><ul>
 <li>Probá de nuevo con la opción 2, que revisa todo el pendrive.</li>
 <li>Lo que ya se sobrescribió no se puede recuperar.</li>
 <li>Si la computadora no detecta el pendrive, llevalo a un servicio técnico.</li></ul></section>
-</div></main>
+</div>
+<section id="word"><h2>Reparar Word</h2><div class="b" id="zona"><button id="ba" type="button">Archivos</button><button id="bc" type="button">Carpeta</button><button id="todo" type="button" hidden>Descargar todo</button></div>
+<input id="fa" type="file" multiple hidden><input id="fc" type="file" webkitdirectory multiple hidden>
+<p id="estado" role="status"></p><ul id="lista"></ul></section></main>
 <script type="application/json" id="archivos">__ARCHIVOS__</script>
 <script>{
 const $=i=>document.getElementById(i), A=JSON.parse($('archivos').textContent);
@@ -72,4 +78,5 @@ $('bajar').onclick=async()=>{const n='cor.aye.zip',b=zip();
 if(enClaude){$('aviso').textContent='Preparando la descarga…';const d=await Promise.race([dl,new Promise(r=>setTimeout(r,8000,null))]);if(!d)return sin();
 try{await d.save({filename:n,data:b});$('aviso').textContent='Listo. Ahora descomprimilo y seguí los pasos.'}catch{$('aviso').textContent='No se completó la descarga. Probá de nuevo.'}return}
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);$('aviso').textContent='Descargando. Después descomprimilo y seguí los pasos.'};
-}</script></body></html>
+}</script>
+<script>__WORD__</script></body></html>
