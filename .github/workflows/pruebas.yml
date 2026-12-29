@@ -1,0 +1,88 @@
+name: Pruebas en Windows y Mac
+on:
+  workflow_dispatch:
+  push:
+    paths: ["recuperador/**", "pruebas/**", ".github/workflows/pruebas.yml"]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        formato: [fat32, exfat]
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear un disco virtual con archivos
+        run: |
+          @"
+          create vdisk file="$env:RUNNER_TEMP\p.vhd" maximum=300 type=fixed
+          select vdisk file="$env:RUNNER_TEMP\p.vhd"
+          attach vdisk
+          create partition primary
+          format fs=${{ matrix.formato }} quick label=PRUEBA
+          assign letter=T
+          "@ | Set-Content "$env:RUNNER_TEMP\dp.txt"
+          diskpart /s "$env:RUNNER_TEMP\dp.txt"
+          if ($LASTEXITCODE) { exit 1 }
+          python pruebas/muestras.py crear "$env:RUNNER_TEMP\orig"
+          Copy-Item "$env:RUNNER_TEMP\orig\muestras" T:\ -Recurse
+          Write-VolumeCache T
+      - name: Borrar y recuperar
+        run: |
+          Remove-Item T:\muestras -Recurse -Force
+          Write-VolumeCache T
+          python recuperador/recuperar.py T: "$env:RUNNER_TEMP\r1"
+          if ($LASTEXITCODE) { exit 1 }
+          python pruebas/muestras.py comparar "$env:RUNNER_TEMP\orig" "$env:RUNNER_TEMP\r1"
+      - name: No deja guardar en el mismo pendrive
+        if: always()
+        run: |
+          python recuperador/recuperar.py T: T:\salida
+          if ($LASTEXITCODE -eq 0 -or (Test-Path T:\salida)) { exit 1 }
+          exit 0
+      - name: Iniciar con el .bat y responder el menu
+        if: always()
+        shell: cmd
+        run: |
+          (echo T& echo 1& echo %RUNNER_TEMP%\r2& echo.)> "%RUNNER_TEMP%\resp.txt"
+          call recuperador\INICIAR_EN_WINDOWS.bat < "%RUNNER_TEMP%\resp.txt"
+          python "%GITHUB_WORKSPACE%\pruebas\muestras.py" comparar "%RUNNER_TEMP%\orig" "%RUNNER_TEMP%\r2"
+      - name: Formatear y recuperar
+        if: always()
+        run: |
+          Copy-Item "$env:RUNNER_TEMP\orig\muestras" T:\ -Recurse
+          Write-VolumeCache T
+          "select volume T`nformat fs=${{ matrix.formato }} quick" | Set-Content "$env:RUNNER_TEMP\f.txt"
+          diskpart /s "$env:RUNNER_TEMP\f.txt"
+          python recuperador/recuperar.py T: "$env:RUNNER_TEMP\r3" --todo
+          if ($LASTEXITCODE) { exit 1 }
+          python pruebas/muestras.py comparar "$env:RUNNER_TEMP\orig" "$env:RUNNER_TEMP\r3" --sin-txt
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        formato: [FAT32, ExFAT]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear, borrar y recuperar
+        run: |
+          set -ex
+          python3 pruebas/muestras.py crear "$RUNNER_TEMP/orig"
+          hdiutil create -size 300m -fs "${{ matrix.formato }}" -volname PRUEBA -layout MBRSPUD "$RUNNER_TEMP/p.dmg"
+          hdiutil attach "$RUNNER_TEMP/p.dmg"
+          DEV=$(df /Volumes/PRUEBA | awk 'NR==2{print $1}')
+          cp -R "$RUNNER_TEMP/orig/muestras" /Volumes/PRUEBA/
+          sync
+          rm -r /Volumes/PRUEBA/muestras
+          sync
+          if sudo python3 recuperador/recuperar.py "$DEV" /Volumes/PRUEBA/salida; then exit 1; fi
+          sudo python3 recuperador/recuperar.py "$DEV" "$RUNNER_TEMP/r1"
+          python3 pruebas/muestras.py comparar "$RUNNER_TEMP/orig" "$RUNNER_TEMP/r1"
