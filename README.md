@@ -17,6 +17,7 @@ Antes que nada, no guardes nada nuevo en el pendrive. Después:
 - `recuperador/`: el programa.
 - `index.html`: la web, con el programa adentro. Se genera, no se edita a mano.
 - `plantilla.html`: el diseño y los textos de la web.
+- `reparar-word.html`: repara Word dañados (.docx y .doc) en el navegador, sin subir los archivos.
 - `pruebas/`: pruebas automáticas, que corren en GitHub con Windows y Mac.
 - `icono.ico`: el ícono del `.exe`.
 - `armar.py`: genera `index.html`. Ejecutalo después de cambiar el programa o la plantilla.
