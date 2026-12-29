@@ -55,3 +55,21 @@ jobs:
         with:
           name: cor.aye
           path: dist/cor.aye.exe
+  publicar:
+    # Solo cuando una persona toca "Run workflow" en la pestana Actions
+    if: github.event_name == 'workflow_dispatch'
+    needs: exe
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cor.aye
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          H=$(sha256sum cor.aye.exe | cut -d' ' -f1)
+          gh release create "v1.${{ github.run_number }}" cor.aye.exe --target "$GITHUB_SHA" --title "cor.aye 1.${{ github.run_number }}" --notes "Para Windows, sin instalar nada. SHA-256: $H"
