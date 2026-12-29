@@ -1,105 +1,62 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>cor.aye recuperador de pendrives</title>
-<meta name="claude:search" content="Página en español para descargar cor.aye, un programa gratuito que recupera archivos borrados de un pendrive. Explica con un pendrive interactivo por qué se puede, da los pasos para Windows, Mac y Linux, y muestra el código. Fondo amarillo. También: rescate de archivos, recuperación de USB, undelete.">
+<title>cor.aye</title>
+<meta name="claude:search" content="Página en español de cor.aye con las descargas y las instrucciones para recuperar archivos borrados de un pendrive en Windows, Mac y Linux. Foto grande de una medusa sobre fondo azul profundo. También: recuperar archivos de USB.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#18150d);--ink:light-dark(#1c1730,#f6f1e2);--soft:light-dark(#fff4cc,#2b2410);--line:light-dark(#d9d3bf,#4b4228);--y:#ffc81f;--d:#1c1730;--r:#c4174e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#04122b;--ink:#f3f6ff;--line:#2a4270;--a:#ff9d5c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
-section,footer{padding:clamp(32px,5vw,68px) max(5vw,16px,calc(50vw - 600px))}
-h1,h2{font-weight:800;font-stretch:112%;line-height:1.05;margin:0 0 .5em;text-wrap:balance}
-h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{margin:0 0 4px;font-size:18px}
-p{margin:0 0 1em;max-width:66ch}
-.hero{background:var(--y);color:var(--d)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(24px,4vw,56px)}
-.hero .two{align-items:center}
-button{font:600 16px Archivo,Arial,sans-serif;min-height:44px;padding:10px 18px;border:2px solid var(--d);border-radius:8px;background:#fff;color:var(--d);cursor:pointer}
-button:hover{background:var(--soft);color:var(--ink)}
-button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:3px}
-.bajar{display:inline-flex;align-items:center;min-height:56px;background:var(--d);color:#fff;font-weight:600;font-size:19px;padding:12px 24px;border-radius:8px;text-decoration:none}.bajar:hover{background:#3a3160}#bajar{min-height:56px}
-.marca{font-weight:800;font-stretch:112%;font-size:24px;line-height:1;margin:0 0 20px;color:#a00d3c}
-#aviso{margin:14px 0 0;font-weight:600}.chico{font-size:15px;margin:12px 0 0}
-svg{display:block;width:100%;height:auto}
-.modos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.modos [aria-pressed=true]{background:var(--d);color:#fff}
-#dice{margin:12px 0 0;min-height:3.1em}
-.alto{background:var(--r);color:#fff}.alto ul{margin:0;padding-left:1.2em}.alto li{margin-bottom:8px}
+header{min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(#04122b00 45%,#04122bcc 80%,#04122b),url(medusa.jpg) center/cover,#0a2a63}
+header,main{padding:32px max(5vw,16px,calc(50vw - 560px))}
+main{padding-bottom:72px}
+h1{font-weight:800;font-stretch:112%;font-size:clamp(52px,11vw,120px);line-height:1;letter-spacing:-.03em;margin:0 0 24px}
+h2{font-weight:800;font-stretch:112%;font-size:26px;line-height:1.1;margin:0 0 14px}
+.b{display:flex;flex-wrap:wrap;gap:10px}
+.b a,button{display:inline-flex;align-items:center;min-height:54px;padding:12px 22px;border-radius:8px;font:600 18px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--a);background:var(--a);color:#04122b}
+button{background:#04122bb0;color:var(--ink);border-color:var(--ink)}
+.b a:hover{background:#ffb685}button:hover{background:#1b3566}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#aviso{margin:12px 0 0;min-height:1.55em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:48px clamp(28px,5vw,64px);margin-top:48px}
 ol{margin:0;padding:0;list-style:none;counter-reset:p}
-ol li{counter-increment:p;padding:14px 0 14px 50px;border-top:1px solid var(--line);position:relative}
-ol li::before{content:counter(p);position:absolute;left:0;top:14px;width:32px;height:32px;border-radius:50%;background:var(--y);color:var(--d);font-weight:600;display:grid;place-items:center}
-.claro{background:var(--soft)}
-dl{margin:0}dt{font-weight:600}dd{margin:0 0 16px}
-a{color:inherit}
-pre{overflow:auto;max-height:420px;padding:16px;background:#1c1730;color:#f6f1e2;border-radius:8px;font-size:13px;line-height:1.45}
-.cmd{max-height:none;margin:8px 0}
-summary{cursor:pointer;font-weight:600;padding:12px 0}
-footer{background:var(--d);color:#fff;font-size:15px}footer p{margin:0}
-rect.c,g.f{transition:opacity .25s}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+ol li{counter-increment:p;position:relative;padding:13px 0 13px 40px;border-top:1px solid var(--line)}
+ol li::before{content:counter(p);position:absolute;left:0;font-weight:600;font-size:20px;line-height:1.3;color:var(--a)}
+ul{margin:0;padding-left:1.2em}ul li{margin-bottom:8px}
+dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px}
+pre{overflow-x:auto;margin:8px 0;padding:12px 14px;background:#0c2147;border-radius:8px;font-size:14px}
 </style></head><body>
-<section class="hero"><div class="two">
-<div><p class="marca">cor.aye</p><h1>Recuperá los archivos que borraste del pendrive</h1>
-<p>cor.aye es un programa gratuito que busca lo borrado y lo copia a tu computadora. Solo lee el pendrive: no escribe nada en él, y tus archivos no se suben a ningún lado.</p>
-<div class="modos"><a class="bajar" href="https://github.com/Corayemusic/recuperador-pendrives/releases/latest/download/cor.aye.exe">Descargar para Windows (.exe)</a><button id="bajar" type="button">Mac y Linux (ZIP)</button></div>
-<p id="aviso" role="status"></p>
-<p class="chico">En Windows no hay que instalar nada. En Mac y Linux hace falta Python 3.8 o superior. Versión de prueba: se probó en los tres sistemas con discos virtuales, todavía no con un pendrive físico.</p></div>
-<div><svg viewBox="0 0 560 300" role="img" aria-label="Pendrive abierto que muestra los bloques donde se guardan los archivos">
-<ellipse cx="290" cy="272" rx="250" ry="14" fill="#d9a400"/>
-<path d="M18 92h108v116H18z" fill="#c9cdd6"/><path d="M18 178h108v30H18z" fill="#9aa0ae"/><path d="M18 92h108v8H18z" fill="#eef0f4"/>
-<path d="M42 118h26v22H42zM42 160h26v22H42z" fill="#4a4f5e"/>
-<rect x="118" y="40" width="424" height="220" rx="30" fill="#c4174e"/><path d="M118 214v16a30 30 0 0 0 30 30h364a30 30 0 0 0 30-30v-16a30 30 0 0 1-30 30H148a30 30 0 0 1-30-30z" fill="#8f0f38"/>
-<path d="M148 46h364" stroke="#f0668f" stroke-width="5" stroke-linecap="round"/>
-<rect x="146" y="68" width="340" height="156" rx="10" fill="#1c1730"/><circle cx="514" cy="146" r="11" fill="#ffc81f"/>
-<g id="celdas"></g></svg>
-<div class="modos" role="group" aria-label="Qué pasó con el pendrive"><button type="button" id="m0">Con archivos</button><button type="button" id="m1">Los borré</button><button type="button" id="m2">Guardé algo después</button></div>
-<p id="dice" aria-live="polite"></p></div>
-</div></section>
-
-<section class="alto"><div class="two"><h2>Antes de empezar, no toques el pendrive</h2>
-<ul><li>No guardes nada nuevo en él: podría pisar justo lo que buscás.</li><li>Si Windows ofrece formatearlo, decí que no.</li><li>Descargá el programa en la computadora, nunca en el pendrive.</li></ul></div></section>
-
-<section><h2>Cómo se usa</h2><div class="two">
-<div><h3>En Windows</h3><ol>
-<li>Descargá cor.aye.exe en la computadora y abrilo.</li>
-<li>Si aparece “Windows protegió su PC”, es porque el programa no tiene firma digital. Podés revisar el código más abajo. Para seguir, tocá “Más información” y “Ejecutar de todas formas”.</li>
-<li>Aceptá el permiso de administrador, que hace falta para leer el espacio borrado.</li>
+<header><h1>cor.aye</h1>
+<div class="b"><a href="https://corayemusic.github.io/recuperador-pendrives/cor.aye.exe">Descargar para Windows</a><button id="bajar" type="button">Mac y Linux</button></div>
+<p id="aviso" role="status"></p></header>
+<main><section><h2>Antes de empezar</h2><ul>
+<li>No guardes nada nuevo en el pendrive.</li>
+<li>Si te pide formatearlo, decí que no.</li>
+<li>Descargá el programa en la computadora, no en el pendrive.</li></ul></section>
+<div class="two">
+<section><h2>Windows</h2><ol>
+<li>Abrí cor.aye.exe.</li>
+<li>Si aparece “Windows protegió su PC”, es porque el programa no tiene firma digital. Para seguir, tocá “Más información” y “Ejecutar de todas formas”.</li>
+<li>Aceptá el permiso de administrador.</li>
 <li>Escribí la letra del pendrive, por ejemplo E.</li>
-<li>Elegí 1 si borraste los archivos, o 2 si el pendrive se formateó o está dañado.</li></ol></div>
-<div><h3>En Mac y Linux</h3><ol>
-<li>Descargá y descomprimí el ZIP, y abrí una terminal en esa carpeta.</li>
-<li>Averiguá el nombre del pendrive. En Mac:<pre class="cmd">diskutil list</pre>En Linux:<pre class="cmd">lsblk</pre></li>
-<li>Iniciá el programa y seguí las preguntas:<pre class="cmd">sudo python3 recuperar.py</pre></li></ol></div>
-</div></section>
-
-<section class="claro"><div class="two">
-<div><h2>Qué vas a encontrar</h2><p>Se crea una carpeta “Recuperados” en tu carpeta de usuario, con una lista de todo en informe.csv.</p><dl>
-<dt>con_nombre</dt><dd>Archivos con su nombre original. Algunos pueden perder la primera letra.</dd>
-<dt>por_contenido</dt><dd>Fotos, videos, música, PDF, Office y ZIP reconocidos por dentro, sin su nombre.</dd>
-<dt>dudosos</dt><dd>Archivos que probablemente ya se pisaron en parte. Pueden no abrir.</dd></dl></div>
-<div><h2>Qué no puede hacer</h2><dl>
-<dt>Traer de vuelta lo sobrescrito</dt><dd>Ningún programa puede. Algunos discos SSD externos, además, vacían solos lo borrado o formateado. Los archivos guardados en pedazos también pueden salir dañados.</dd>
-<dt>Conservar los nombres siempre</dt><dd>Si se formateó o usa NTFS, los archivos salen sin nombre y los de texto simple (.txt) no aparecen.</dd>
-<dt>Arreglar una falla física</dt><dd>Si la computadora no detecta el pendrive, o lo que tiene es muy valioso, llevalo a un servicio técnico antes de seguir probando.</dd></dl></div>
-</div></section>
-
-<section><h2>El código, a la vista</h2><p>El .exe se arma en GitHub a partir de recuperar.py. Si la descarga no funciona, copiá los dos archivos, pegá cada uno en un editor de texto y guardalos con el nombre indicado en la misma carpeta. Así también se puede usar en Windows, con Python instalado.</p><div id="codigo"></div></section>
-<footer><p>cor.aye. Usalo solo con pendrives tuyos o con permiso de su dueño. Se ofrece sin garantía de recuperación.</p></footer>
-
+<li>Elegí 1 si borraste los archivos, o 2 si el pendrive se formateó o está dañado.</li>
+<li>Apretá Enter y esperá a que llegue al 100%.</li></ol></section>
+<section><h2>Mac y Linux</h2><ol>
+<li>Descomprimí el ZIP y abrí una terminal en esa carpeta. Hace falta Python 3.8 o superior.</li>
+<li>Buscá el nombre del pendrive. En Mac:<pre>diskutil list</pre>En Linux:<pre>lsblk</pre></li>
+<li>Iniciá el programa y seguí las preguntas:<pre>sudo python3 recuperar.py</pre></li></ol></section>
+<section><h2>Dónde quedan los archivos</h2><p style="margin-top:0">En una carpeta “Recuperados”, dentro de tu carpeta de usuario.</p><dl>
+<dt>con_nombre</dt><dd>Con su nombre original.</dd>
+<dt>por_contenido</dt><dd>Recuperados sin el nombre, ordenados por tipo.</dd>
+<dt>dudosos</dt><dd>Pueden estar dañados.</dd></dl></section>
+<section><h2>Si no aparece lo que buscás</h2><ul>
+<li>Probá de nuevo con la opción 2, que revisa todo el pendrive.</li>
+<li>Lo que ya se sobrescribió no se puede recuperar.</li>
+<li>Si la computadora no detecta el pendrive, llevalo a un servicio técnico.</li></ul></section>
+</div></main>
 <script type="application/json" id="archivos">__ARCHIVOS__</script>
 <script>{
 const $=i=>document.getElementById(i), A=JSON.parse($('archivos').textContent);
-// Pendrive interactivo
-const N=['foto','foto','video','video','tesis','música'],T=['Cada archivo ocupa bloques, y un índice anota dónde está cada uno.','Se borró la anotación del índice, pero el contenido sigue ahí. Esto es lo que el programa recupera.','Lo nuevo ocupó bloques que figuraban libres. Esos archivos se perdieron; el resto todavía se puede recuperar.'];
-const pinta=m=>{$('celdas').innerHTML=N.map((n,i)=>{const x=160+i%3*106,y=82+(i/3|0)*68,p=m==2&&i<2,b=m>0&&!p;
-return `<g><rect x="${x}" y="${y}" width="100" height="60" rx="6" fill="${p?'#fff':b?'none':'#ffc81f'}" stroke="${p?'#fff':'#ffc81f'}" stroke-width="2.5" ${b?'stroke-dasharray="7 5"':''}/><text x="${x+50}" y="${y+37}" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="600" font-size="20" fill="${b?'#ffc81f':'#1c1730'}">${p?'nuevo':n}</text></g>`}).join('');
-$('dice').textContent=T[m];[0,1,2].forEach(k=>$('m'+k).setAttribute('aria-pressed',k==m))};
-[0,1,2].forEach(k=>$('m'+k).onclick=()=>pinta(k));pinta(1);
-// Código visible
-for(const [n,t] of Object.entries(A)){const d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('button'),p=document.createElement('pre');
-s.textContent=n;b.type='button';b.textContent='Copiar '+n;p.textContent=t;p.tabIndex=0;
-b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{getSelection().selectAllChildren(p);b.textContent='Seleccionado: copialo con Ctrl+C'}setTimeout(()=>b.textContent='Copiar '+n,2500)};
-d.append(s,b,p);$('codigo').append(d)}
 // ZIP sin compresión, armado en el navegador
 const crc=u=>{let c=-1;for(const x of u){c^=x;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return ~c>>>0};
 const zip=()=>{const e=new TextEncoder,P=[],C=[];let o=0,cn=0;const h=Object.entries(A);
@@ -108,9 +65,9 @@ for(const [n,t] of h){const f=e.encode('cor.aye/'+n),u=e.encode(t),c=[[20,2],[20
 P.push(w([0x04034b50,4],...c),f,u);const r=w([0x02014b50,4],[20,2],...c,[0,2],[0,2],[0,2],[0,4],[o,4]);C.push(r,f);cn+=r.length+f.length;o+=30+f.length+u.length}
 return new Blob([...P,...C,w([0x06054b50,4],[0,2],[0,2],[h.length,2],[h.length,2],[cn,4],[o,4],[0,2])],{type:'application/zip'})};
 const enClaude=!!window.claude?.use,dl=enClaude?window.claude.use('downloads').catch(()=>null):null;
-const sin=()=>{$('aviso').textContent='Acá no se puede descargar. Copiá los dos archivos desde “El código, a la vista”, al final de la página.';document.querySelectorAll('details').forEach(d=>d.open=true)};
+const sin=()=>{$('aviso').textContent='Desde acá no se puede descargar.'};
 $('bajar').onclick=async()=>{const n='cor.aye.zip',b=zip();
 if(enClaude){$('aviso').textContent='Preparando la descarga…';const d=await Promise.race([dl,new Promise(r=>setTimeout(r,8000,null))]);if(!d)return sin();
-try{await d.save({filename:n,data:b});$('aviso').textContent='Listo. Ahora descomprimilo y seguí los pasos.'}catch{$('aviso').textContent='No se completó la descarga. Probá de nuevo o copiá el código del final de la página.'}return}
+try{await d.save({filename:n,data:b});$('aviso').textContent='Listo. Ahora descomprimilo y seguí los pasos.'}catch{$('aviso').textContent='No se completó la descarga. Probá de nuevo.'}return}
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);$('aviso').textContent='Descargando. Después descomprimilo y seguí los pasos.'};
 }</script></body></html>

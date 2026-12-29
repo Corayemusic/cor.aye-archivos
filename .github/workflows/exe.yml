@@ -4,15 +4,12 @@ on:
   push:
     branches: [main]
     paths: ["recuperador/**", "icono.ico", ".github/workflows/exe.yml"]
-    tags: ["v*"]
 permissions:
   contents: read
 jobs:
   exe:
     runs-on: windows-latest
     timeout-minutes: 12
-    permissions:
-      contents: write
     defaults:
       run:
         shell: pwsh
@@ -54,10 +51,7 @@ jobs:
           if errorlevel 1 exit /b 1
           set "PATH=%VIEJO%"
           python "%GITHUB_WORKSPACE%\pruebas\muestras.py" comparar "%RUNNER_TEMP%\orig" "%RUNNER_TEMP%\r1"
-      - name: Publicar en Releases
-        if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $h = (Get-FileHash dist\cor.aye.exe -Algorithm SHA256).Hash
-          gh release create $env:GITHUB_REF_NAME dist/cor.aye.exe --title "cor.aye $env:GITHUB_REF_NAME" --notes "Recuperador de archivos para pendrives. En Windows, descarga cor.aye.exe y abrilo: no hay que instalar nada. SHA-256: $h"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cor.aye
+          path: dist/cor.aye.exe

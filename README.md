@@ -8,7 +8,7 @@ Programa gratuito que recupera archivos borrados de pendrives y tarjetas de memo
 
 Antes que nada, no guardes nada nuevo en el pendrive. Después:
 
-- **Windows:** descargá [cor.aye.exe](https://github.com/Corayemusic/recuperador-pendrives/releases/latest/download/cor.aye.exe), abrilo y aceptá el permiso de administrador. No hay que instalar nada.
+- **Windows:** descargá [cor.aye.exe](https://corayemusic.github.io/recuperador-pendrives/cor.aye.exe), abrilo y aceptá el permiso de administrador. No hay que instalar nada.
 - **Mac y Linux:** copiá la carpeta `recuperador` a la computadora y ejecutá `sudo python3 recuperar.py`. Necesita Python 3.8 o superior.
 - **Windows con Python instalado:** también podés abrir `INICIAR_EN_WINDOWS.bat`.
 
@@ -18,9 +18,10 @@ Antes que nada, no guardes nada nuevo en el pendrive. Después:
 - `index.html`: la web, con el programa adentro. Se genera, no se edita a mano.
 - `plantilla.html`: el diseño y los textos de la web.
 - `pruebas/`: pruebas automáticas, que corren en GitHub con Windows y Mac.
+- `cor.aye.exe`: el programa para Windows, armado y probado en GitHub.
 - `icono.ico`: el ícono del `.exe`.
 - `armar.py`: genera `index.html`. Ejecutalo después de cambiar el programa o la plantilla.
 
-## Publicar una versión nueva del .exe
+## Actualizar el .exe
 
-Al subir una etiqueta como `v1.1`, GitHub arma el `.exe`, lo prueba y lo publica en Releases.
+Al cambiar el programa, GitHub arma y prueba el `.exe` (pestaña Actions, "Armar el .exe"). Bajalo de ahí y reemplazá `cor.aye.exe`.
