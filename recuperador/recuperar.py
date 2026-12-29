@@ -934,5 +934,28 @@ def main():
         sys.exit("\nCancelado. Lo recuperado hasta ahora quedo guardado.")
 
 
+def main_exe():
+    """Version .exe: la ventana espera antes de cerrarse para poder leer el resultado."""
+    codigo = 0
+    try:
+        main()
+    except SystemExit as e:
+        codigo = e.code if isinstance(e.code, int) else 1 if e.code else 0
+        if isinstance(e.code, str):
+            print(e.code)
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        codigo = 1
+    try:
+        input("\nPresiona Enter para cerrar...")
+    except EOFError:
+        pass
+    sys.exit(codigo)
+
+
 if __name__ == "__main__":
-    main()
+    if getattr(sys, "frozen", False) and len(sys.argv) == 1:
+        main_exe()
+    else:
+        main()

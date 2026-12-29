@@ -1,0 +1,63 @@
+name: Armar el .exe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["recuperador/**", "icono.ico", ".github/workflows/exe.yml"]
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  exe:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar
+        run: |
+          python -m pip install -q pyinstaller==6.22.3
+          python -m PyInstaller --onefile --console --uac-admin --noupx --name cor.aye --icon icono.ico recuperador/recuperar.py
+          Get-Item dist\cor.aye.exe
+      - name: Preparar un disco virtual con archivos borrados
+        run: |
+          fsutil behavior set DisableDeleteNotify 1
+          @"
+          create vdisk file="$env:RUNNER_TEMP\p.vhd" maximum=300 type=fixed
+          select vdisk file="$env:RUNNER_TEMP\p.vhd"
+          attach vdisk
+          create partition primary
+          format fs=fat32 quick label=PRUEBA
+          assign letter=T
+          "@ | Set-Content "$env:RUNNER_TEMP\dp.txt"
+          diskpart /s "$env:RUNNER_TEMP\dp.txt"
+          if ($LASTEXITCODE) { exit 1 }
+          python pruebas/muestras.py crear "$env:RUNNER_TEMP\orig"
+          Copy-Item "$env:RUNNER_TEMP\orig\muestras" T:\ -Recurse
+          Write-VolumeCache T
+          Remove-Item T:\muestras -Recurse -Force
+          Write-VolumeCache T
+      - name: Probar el .exe sin Python en el PATH
+        shell: cmd
+        run: |
+          mkdir "%RUNNER_TEMP%\solo"
+          copy dist\cor.aye.exe "%RUNNER_TEMP%\solo"
+          cd /d "%RUNNER_TEMP%\solo"
+          (echo T& echo 1& echo %RUNNER_TEMP%\r1& echo.)> resp.txt
+          set "VIEJO=%PATH%"
+          set "PATH=%SystemRoot%\System32"
+          cor.aye.exe < resp.txt
+          if errorlevel 1 exit /b 1
+          set "PATH=%VIEJO%"
+          python "%GITHUB_WORKSPACE%\pruebas\muestras.py" comparar "%RUNNER_TEMP%\orig" "%RUNNER_TEMP%\r1"
+      - name: Publicar en Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $h = (Get-FileHash dist\cor.aye.exe -Algorithm SHA256).Hash
+          gh release create $env:GITHUB_REF_NAME dist/cor.aye.exe --title "cor.aye $env:GITHUB_REF_NAME" --notes "Recuperador de archivos para pendrives. En Windows, descarga cor.aye.exe y abrilo: no hay que instalar nada. SHA-256: $h"

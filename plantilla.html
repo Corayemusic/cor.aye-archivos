@@ -18,7 +18,7 @@ p{margin:0 0 1em;max-width:66ch}
 button{font:600 16px Archivo,Arial,sans-serif;min-height:44px;padding:10px 18px;border:2px solid var(--d);border-radius:8px;background:#fff;color:var(--d);cursor:pointer}
 button:hover{background:var(--soft);color:var(--ink)}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:3px}
-#bajar{background:var(--d);color:#fff;font-size:19px;padding:15px 26px}#bajar:hover{background:#3a3160}
+.bajar{display:inline-flex;align-items:center;min-height:56px;background:var(--d);color:#fff;font-weight:600;font-size:19px;padding:12px 24px;border-radius:8px;text-decoration:none}.bajar:hover{background:#3a3160}#bajar{min-height:56px}
 .marca{font-weight:800;font-stretch:112%;font-size:24px;line-height:1;margin:0 0 20px;color:#a00d3c}
 #aviso{margin:14px 0 0;font-weight:600}.chico{font-size:15px;margin:12px 0 0}
 svg{display:block;width:100%;height:auto}
@@ -41,9 +41,9 @@ rect.c,g.f{transition:opacity .25s}
 <section class="hero"><div class="two">
 <div><p class="marca">cor.aye</p><h1>Recuperá los archivos que borraste del pendrive</h1>
 <p>cor.aye es un programa gratuito que busca lo borrado y lo copia a tu computadora. Solo lee el pendrive: no escribe nada en él, y tus archivos no se suben a ningún lado.</p>
-<button id="bajar" type="button">Descargar el programa (ZIP)</button>
+<div class="modos"><a class="bajar" href="https://github.com/Corayemusic/recuperador-pendrives/releases/latest/download/cor.aye.exe">Descargar para Windows (.exe)</a><button id="bajar" type="button">Mac y Linux (ZIP)</button></div>
 <p id="aviso" role="status"></p>
-<p class="chico">Para Windows, Mac y Linux, con Python 3.8 o superior. Versión de prueba: se probó en los tres sistemas con discos virtuales, todavía no con un pendrive físico.</p></div>
+<p class="chico">En Windows no hay que instalar nada. En Mac y Linux hace falta Python 3.8 o superior. Versión de prueba: se probó en los tres sistemas con discos virtuales, todavía no con un pendrive físico.</p></div>
 <div><svg viewBox="0 0 560 300" role="img" aria-label="Pendrive abierto que muestra los bloques donde se guardan los archivos">
 <ellipse cx="290" cy="272" rx="250" ry="14" fill="#d9a400"/>
 <path d="M18 92h108v116H18z" fill="#c9cdd6"/><path d="M18 178h108v30H18z" fill="#9aa0ae"/><path d="M18 92h108v8H18z" fill="#eef0f4"/>
@@ -61,13 +61,13 @@ rect.c,g.f{transition:opacity .25s}
 
 <section><h2>Cómo se usa</h2><div class="two">
 <div><h3>En Windows</h3><ol>
-<li>Instalá <a href="https://www.python.org/downloads/">Python</a> y marcá la opción “Add Python to PATH”.</li>
-<li>Hacé clic derecho en el ZIP descargado y elegí “Extraer todo”.</li>
-<li>Abrí INICIAR_EN_WINDOWS.bat y aceptá el permiso de administrador, que hace falta para leer el espacio borrado. Windows puede advertirte que el programa no tiene un editor conocido, porque no está firmado. Podés revisar el código más abajo.</li>
+<li>Descargá cor.aye.exe en la computadora y abrilo.</li>
+<li>Si aparece “Windows protegió su PC”, es porque el programa no tiene firma digital. Podés revisar el código más abajo. Para seguir, tocá “Más información” y “Ejecutar de todas formas”.</li>
+<li>Aceptá el permiso de administrador, que hace falta para leer el espacio borrado.</li>
 <li>Escribí la letra del pendrive, por ejemplo E.</li>
 <li>Elegí 1 si borraste los archivos, o 2 si el pendrive se formateó o está dañado.</li></ol></div>
 <div><h3>En Mac y Linux</h3><ol>
-<li>Descomprimí el ZIP y abrí una terminal en esa carpeta.</li>
+<li>Descargá y descomprimí el ZIP, y abrí una terminal en esa carpeta.</li>
 <li>Averiguá el nombre del pendrive. En Mac:<pre class="cmd">diskutil list</pre>En Linux:<pre class="cmd">lsblk</pre></li>
 <li>Iniciá el programa y seguí las preguntas:<pre class="cmd">sudo python3 recuperar.py</pre></li></ol></div>
 </div></section>
@@ -83,7 +83,7 @@ rect.c,g.f{transition:opacity .25s}
 <dt>Arreglar una falla física</dt><dd>Si la computadora no detecta el pendrive, o lo que tiene es muy valioso, llevalo a un servicio técnico antes de seguir probando.</dd></dl></div>
 </div></section>
 
-<section><h2>El código, a la vista</h2><p>Son dos archivos de texto. Si la descarga no funciona, copiá cada uno, pegalo en un editor de texto y guardalo con el nombre indicado, los dos en la misma carpeta.</p><div id="codigo"></div></section>
+<section><h2>El código, a la vista</h2><p>El .exe se arma en GitHub a partir de recuperar.py. Si la descarga no funciona, copiá los dos archivos, pegá cada uno en un editor de texto y guardalos con el nombre indicado en la misma carpeta. Así también se puede usar en Windows, con Python instalado.</p><div id="codigo"></div></section>
 <footer><p>cor.aye. Usalo solo con pendrives tuyos o con permiso de su dueño. Se ofrece sin garantía de recuperación.</p></footer>
 
 <script type="application/json" id="archivos">__ARCHIVOS__</script>
