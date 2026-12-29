@@ -13,7 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         formato: [fat32, exfat]
-        leer_antes: ["si", "no"]
+        trim: ["si", "no"]
+        intento: [1, 2, 3]
     defaults:
       run:
         shell: pwsh
@@ -21,6 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Crear un disco virtual con archivos
         run: |
+          if ("${{ matrix.trim }}" -eq "no") { fsutil behavior set DisableDeleteNotify 1 }
           @"
           create vdisk file="$env:RUNNER_TEMP\p.vhd" maximum=300 type=fixed
           select vdisk file="$env:RUNNER_TEMP\p.vhd"
@@ -59,7 +61,6 @@ jobs:
         run: |
           Copy-Item "$env:RUNNER_TEMP\orig\muestras" T:\ -Recurse
           Write-VolumeCache T
-          if ("${{ matrix.leer_antes }}" -eq "si") { python pruebas/muestras.py firmas T: }
           "select volume T`nformat fs=${{ matrix.formato }} quick" | Set-Content "$env:RUNNER_TEMP\f.txt"
           diskpart /s "$env:RUNNER_TEMP\f.txt"
           python pruebas/muestras.py firmas T:
